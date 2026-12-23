@@ -1,18 +1,18 @@
-package com.learning.inventory_service.service;
+package com.learning.inventory_service.service.impl;
 
-import com.learning.inventory_service.dto.request.AdjustStockRequestDto;
 import com.learning.inventory_service.dto.request.InventoryRequestDto;
 import com.learning.inventory_service.dto.response.InventoryResponseDto;
 import com.learning.inventory_service.entity.Inventory;
 import com.learning.inventory_service.exception.InventoryNotFoundException;
 import com.learning.inventory_service.mapper.InventoryMapper;
 import com.learning.inventory_service.repository.InventoryRepository;
+import com.learning.inventory_service.service.InventoryService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class InventoryServiceImpl implements InventoryService{
+public class InventoryServiceImpl implements InventoryService {
     private final InventoryRepository inventoryRepository;
 
     private final InventoryMapper inventoryMapper;
@@ -46,7 +46,7 @@ public class InventoryServiceImpl implements InventoryService{
 
 
     @Override
-    public InventoryResponseDto updateStock(Long productId, AdjustStockRequestDto adjustStockRequestDto) {
+    public InventoryResponseDto updateStock(Long productId, Long quantity) {
         Inventory inventory =
                 inventoryRepository
                 .findByProductId(productId)
@@ -56,7 +56,7 @@ public class InventoryServiceImpl implements InventoryService{
                         )
                 );
 
-        Long newQuantity = adjustStockRequestDto.quantity();
+        Long newQuantity = quantity;
 
         if (newQuantity < inventory.getReservedQuantity()) {
             throw new IllegalArgumentException(
