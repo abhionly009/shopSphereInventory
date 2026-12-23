@@ -5,11 +5,11 @@ import jakarta.validation.constraints.PositiveOrZero;
 
 public record InventoryRequestDto(
 @NotNull(message = "Product Id is Required")
-long productId,
+Long productId,
 
 @NotNull(message = "Quantity is required")
 @PositiveOrZero(message = "Quantity can not be negative")
-int totalQuality
+Long totalQuality
 
 ) {
 }
