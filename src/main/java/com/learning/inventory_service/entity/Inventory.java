@@ -26,12 +26,12 @@ public class Inventory {
     Long productId;
 
     @NotNull
-    @Column(name = "quantity",nullable = false)
-    Long totalQuantity;
+    @Column(name = "totalQuantity",nullable = false)
+    Long totalQuantity = 0L;
 
-    Long reservedQuantity;
+    Long reservedQuantity = 0L;
 
-    Long availableQuantity;
+    Long availableQuantity = 0L;
 
     LocalDateTime updatedAt;
 
