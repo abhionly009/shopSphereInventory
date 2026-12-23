@@ -16,6 +16,7 @@ public class InventoryMapper {
         Inventory inventory = new Inventory();
         inventory.setProductId(request.productId());
         inventory.setTotalQuantity(request.totalQuality());
+        inventory.setAvailableQuantity(request.totalQuality());
         inventory.setUpdatedAt(LocalDateTime.now());
         return inventory;
     }
