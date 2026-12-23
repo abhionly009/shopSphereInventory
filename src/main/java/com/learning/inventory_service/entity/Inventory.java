@@ -27,11 +27,11 @@ public class Inventory {
 
     @NotNull
     @Column(name = "quantity",nullable = false)
-    int totalQuantity;
+    Long totalQuantity;
 
-    int reservedQuantity;
+    Long reservedQuantity;
 
-    int availableQuantity;
+    Long availableQuantity;
 
     LocalDateTime updatedAt;
 
