@@ -1,6 +1,5 @@
 package com.learning.inventory_service.service;
 
-import com.learning.inventory_service.dto.request.AdjustStockRequestDto;
 import com.learning.inventory_service.dto.request.InventoryRequestDto;
 import com.learning.inventory_service.dto.response.InventoryResponseDto;
 
@@ -12,7 +11,7 @@ public interface InventoryService {
 
     InventoryResponseDto getInventoryByProductId(Long productId);
 
-    InventoryResponseDto updateStock(Long productId, AdjustStockRequestDto adjustStockRequestDto);
+    InventoryResponseDto updateStock(Long productId, Long quantity);
 
     InventoryResponseDto saveInventory(InventoryRequestDto inventory);
 }
