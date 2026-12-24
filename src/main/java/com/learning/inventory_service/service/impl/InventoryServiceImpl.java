@@ -56,15 +56,8 @@ public class InventoryServiceImpl implements InventoryService {
                         )
                 );
 
-        Long newQuantity = quantity;
 
-        if (newQuantity < inventory.getReservedQuantity()) {
-            throw new IllegalArgumentException(
-                    "Stock cannot be lower than reserved quantity"
-            );
-        }
-
-        Long totalQuantity = inventory.getAvailableQuantity() + newQuantity;
+        Long totalQuantity = inventory.getTotalQuantity() + quantity;
         inventory.setTotalQuantity(totalQuantity);
 
         inventory.setAvailableQuantity(
