@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class ReservationServiceImpl implements ReservationService {
@@ -33,11 +34,12 @@ public class ReservationServiceImpl implements ReservationService {
 
     @Override
     @Transactional
-    public String reserveItem( InventoryReservationDto dto, String correlationId) {
+    public List<Reservation> reserveItem( InventoryReservationDto dto, String correlationId) {
 
         Long orderId = dto.orderId();
 
         List<InventoryReservationItemDto> items = dto.items();
+        String reservationId = UUID.randomUUID().toString();
 
         for (InventoryReservationItemDto item:items){
             Reservation reservation = new Reservation();
@@ -47,11 +49,19 @@ public class ReservationServiceImpl implements ReservationService {
             reservation.setOrderId(orderId);
             reservation.setCorrelationID(correlationId);
             reservation.setUpdatedAt(LocalDateTime.now());
+            reservation.setReservationId(reservationId);
             reservationRepository.save(reservation);
             reserveStock(item.productId(),item.quantity());
         }
 
-        return "Success";
+        return reservationRepository.findByReservationId(reservationId);
+    }
+
+    @Override
+    public List<Reservation> getReservationById(String reservationId) {
+
+        return reservationRepository.findByReservationId(reservationId);
+
     }
 
     public void reserveStock(Long productId, Long quantity) {

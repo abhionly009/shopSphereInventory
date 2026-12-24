@@ -17,7 +17,9 @@ public class Reservation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long Id;
+
+    private String reservationId;
 
     private Long productId = 0L;
 
